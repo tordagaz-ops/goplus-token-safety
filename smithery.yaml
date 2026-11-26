@@ -1,0 +1,40 @@
+# Smithery configuration
+# Docs: https://smithery.ai/docs/build/project-config
+#
+# `runtime: python` lets Smithery build and host this server from the repo
+# directly: it reads pyproject.toml and installs the package, then runs the
+# start command below. No Docker image or external host required.
+
+name: goplus-token-safety
+version: "0.1.0"
+description: >-
+  EVM token safety checks: honeypot detection, buy and sell taxes, mintable and
+  pausable contracts, hidden owners, holder concentration and concrete risk
+  warnings. GoPlus public API, no key.
+
+runtime: "python"
+
+startCommand:
+  type: "stdio"
+  configSchema:
+    type: "object"
+    required: []
+    additionalProperties: false
+    properties:
+      locale:
+        type: "string"
+        title: "Language"
+        description: >-
+          Language for tool descriptions, titles and error messages.
+          English is the default.
+        enum: ["en", "es", "ru"]
+        default: "en"
+  commandFunction: |-
+    (config) => ({
+      command: "python",
+      args: ["-m", "mcp_goplus_safety"],
+      env: {
+        MCP_LOCALE: config.locale || "en",
+        MCP_TRANSPORT: "stdio"
+      }
+    })
