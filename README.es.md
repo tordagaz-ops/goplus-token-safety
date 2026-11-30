@@ -148,10 +148,11 @@ pip install .
 }
 ```
 
-### Smithery
+### Dónde está publicado
 
-El repositorio incluye `smithery.yaml`, así que Smithery puede compilarlo y
-alojarlo directamente: elige el idioma en el formulario de configuración.
+- [Glama](https://glama.ai/mcp/servers/tordagaz-ops/goplus-token-safety) — indexado, con su propia página.
+- Smithery y MCPize — todavía no está publicado. La línea `npx @smithery/cli` aparecerá aquí
+  en cuanto lo esté; mientras tanto use los comandos de abajo.
 
 ### Transporte HTTP
 
